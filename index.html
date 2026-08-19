@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishna Singh — Backend Systems Engineer</title>
+<meta name="description" content="Krishna Singh — SDE-2, backend systems engineer. Java, Spring Boot, Kafka, microservices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EDF1F5;
+    --panel:#FFFFFF;
+    --ink:#101826;
+    --ink-soft:#48566E;
+    --ink-faint:#7C879C;
+    --line:#CBD4E0;
+    --line-soft:#DEE4EC;
+    --teal:#0E7C74;
+    --teal-deep:#0A5952;
+    --teal-bg:#DCEFEC;
+    --amber:#B8720F;
+    --amber-bg:#F7E7CE;
+    --grid: rgba(16,24,38,0.05);
+    --radius:3px;
+    --maxw:1040px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* background grid texture */
+  .grid-bg{
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:34px 34px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,241,245,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:56px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:9px;
+    font-size:14px; font-weight:600; text-decoration:none;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 3px var(--teal-bg);
+    flex-shrink:0;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .dot{animation:pulse 2.4s ease-in-out infinite;}
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 3px var(--teal-bg);}
+    50%{box-shadow:0 0 0 5px var(--teal-bg);}
+  }
+  nav.links{display:flex; gap:26px; align-items:center;}
+  nav.links a{
+    font-size:12.5px; text-decoration:none; color:var(--ink-soft);
+    letter-spacing:.02em;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s, border-color .15s;
+  }
+  nav.links a:hover{color:var(--ink); border-color:var(--ink);}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:7px 14px;
+    border:1px solid var(--ink);
+    border-radius:var(--radius);
+    text-decoration:none;
+    color:var(--ink);
+    background:transparent;
+    transition:background .15s, color .15s;
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--ink); color:var(--bg);}
+  .btn-solid{background:var(--ink); color:var(--bg);}
+  .btn-solid:hover{background:var(--teal-deep); border-color:var(--teal-deep); color:#fff;}
+  .menu-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:74px 0 60px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; color:var(--ink-faint);
+    text-transform:uppercase; letter-spacing:.12em;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{content:'//'; color:var(--teal);}
+  .hero h1{
+    font-size:clamp(38px,6vw,64px);
+    line-height:1.03;
+    font-weight:700;
+    max-width:15ch;
+  }
+  .hero .role{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(17px,2.4vw,22px);
+    color:var(--ink-soft);
+    font-weight:500;
+    margin-top:14px;
+    max-width:34ch;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:42px;
+    margin-top:44px;
+    align-items:start;
+  }
+  .terminal{
+    background:var(--ink);
+    color:#DDE7E4;
+    border-radius:6px;
+    padding:18px 20px;
+    font-size:13px;
+    line-height:1.75;
+    box-shadow:0 12px 30px -14px rgba(16,24,38,0.35);
+  }
+  .terminal .tbar{
+    display:flex; gap:6px; margin-bottom:12px;
+  }
+  .terminal .tbar span{width:9px; height:9px; border-radius:50%; background:#3A4658;}
+  .terminal .prompt{color:var(--teal); }
+  .terminal .out{color:#9FB0C7;}
+  .terminal .cursor{
+    display:inline-block; width:7px; height:14px; background:#DDE7E4;
+    vertical-align:-2px; margin-left:2px;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .cursor{animation:blink 1s step-end infinite;}
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .status-panel{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .status-panel .sp-head{
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-faint);
+    padding:11px 16px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .metric-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:13px 16px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .metric-row:last-child{border-bottom:none;}
+  .metric-row .label{font-size:12px; color:var(--ink-soft);}
+  .metric-row .value{font-size:15px; font-weight:600; font-family:'Space Grotesk', sans-serif;}
+  .metric-row .value.teal{color:var(--teal-deep);}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:34px;
+  }
+  .sec-num{font-size:12px; color:var(--ink-faint);}
+  .sec-head h2{font-size:26px; font-weight:600;}
+  .sec-sub{color:var(--ink-soft); font-size:13.5px; margin-top:8px; max-width:56ch;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .skill-card{background:var(--panel); padding:20px;}
+  .skill-card .sk-title{
+    font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--teal-deep); margin-bottom:12px; font-weight:600;
+  }
+  .chip-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    font-size:11.5px;
+    padding:4px 9px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--ink-soft);
+    background:var(--bg);
+  }
+
+  /* ---------- EXPERIENCE (event log) ---------- */
+  .log{position:relative; padding-left:2px;}
+  .log-entry{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:20px;
+    position:relative;
+    padding-bottom:40px;
+  }
+  .log-entry:last-child{padding-bottom:0;}
+  .log-rail{
+    position:relative;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .offset{
+    font-size:11px; color:var(--ink-faint);
+    background:var(--bg);
+    padding:3px 6px;
+    border:1px solid var(--line);
+    border-radius:20px;
+  }
+  .rail-line{
+    flex:1;
+    width:1px;
+    background:var(--line);
+    margin-top:8px;
+  }
+  .log-entry:last-child .rail-line{display:none;}
+  .log-body{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:20px 22px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .log-body.in{opacity:1; transform:translateY(0);}
+  .log-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:6px 16px;
+    margin-bottom:12px;
+  }
+  .log-role{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16.5px;}
+  .log-co{color:var(--teal-deep); font-weight:500;}
+  .log-dates{font-size:12px; color:var(--ink-faint); white-space:nowrap;}
+  .log-body ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:13.5px; line-height:1.7;}
+  .log-body li{margin-bottom:6px;}
+  .log-body li::marker{color:var(--teal);}
+
+  /* ---------- PROJECTS ---------- */
+  .project-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:6px;
+    padding:26px 26px 24px;
+  }
+  .project-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:10px 20px;
+    margin-bottom:14px;
+    border-bottom:1px solid var(--line-soft);
+    padding-bottom:16px;
+  }
+  .project-top h3{font-size:19px; font-weight:600;}
+  .badge{
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
+    background:var(--teal-bg); color:var(--teal-deep);
+    padding:4px 9px; border-radius:20px; font-weight:600;
+    white-space:nowrap;
+  }
+  .project-card ul{margin:0 0 16px; padding-left:18px; color:var(--ink-soft); font-size:13.5px; line-height:1.75;}
+  .project-card li::marker{color:var(--teal);}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 0; border-bottom:1px solid var(--line-soft);
+    gap:16px; flex-wrap:wrap;
+  }
+  .edu-row:last-child{border-bottom:none;}
+  .edu-name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;}
+  .edu-sub{color:var(--ink-soft); font-size:12.5px; margin-top:3px;}
+  .edu-score{font-size:13px; color:var(--ink-faint);}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{padding:60px 0 40px;}
+  .endpoints{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line);
+    margin-top:30px;
+  }
+  .endpoint{
+    background:var(--panel); padding:18px 20px;
+    text-decoration:none; color:var(--ink);
+    display:flex; flex-direction:column; gap:5px;
+    transition:background .15s;
+  }
+  .endpoint:hover{background:var(--teal-bg);}
+  .endpoint .verb{font-size:10.5px; color:var(--amber); letter-spacing:.06em;}
+  .endpoint .path{font-size:14px; font-weight:600; word-break:break-all;}
+  .foot-bottom{
+    margin-top:44px; padding-top:20px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:11.5px; color:var(--ink-faint); flex-wrap:wrap; gap:10px;
+  }
+
+  @media (max-width:760px){
+    nav.links{
+      position:fixed; top:56px; left:0; right:0;
+      background:var(--bg); border-bottom:1px solid var(--line);
+      flex-direction:column; align-items:flex-start; gap:0;
+      padding:6px 28px 14px;
+      display:none;
+    }
+    nav.links.open{display:flex;}
+    nav.links a{padding:10px 0; width:100%; border-bottom:1px solid var(--line-soft) !important;}
+    .menu-toggle{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:34px; height:34px; border:1px solid var(--line); border-radius:var(--radius);
+      background:transparent; font-family:inherit; font-size:16px; cursor:pointer; color:var(--ink);
+    }
+    .nav-cta{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .log-entry{grid-template-columns:44px 1fr; gap:12px;}
+  }
+</style>
+</head>
+<body class="grid-bg">
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="dot" aria-hidden="true"></span>krishna singh</a>
+    <nav class="links" id="navLinks">
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#contact" class="btn nav-cta">contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">status: open to new roles</p>
+      <h1>Krishna Singh</h1>
+      <p class="role">Backend systems engineer — designing event-driven services that stay up when it matters.</p>
+
+      <div class="hero-grid">
+        <div class="terminal" role="img" aria-label="Terminal window showing a whoami command and its output describing Krishna's role">
+          <div class="tbar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div><span class="prompt">krishna@prod</span><span class="out">:~$</span> whoami</div>
+          <div class="out">sde-2 · backend · java / spring boot</div>
+          <div><span class="prompt">krishna@prod</span><span class="out">:~$</span> uptime --sla</div>
+          <div class="out">99.9% maintained across core services</div>
+          <div><span class="prompt">krishna@prod</span><span class="out">:~$</span> <span class="cursor" aria-hidden="true"></span></div>
+        </div>
+
+        <div class="status-panel">
+          <div class="sp-head">system.status</div>
+          <div class="metric-row"><span class="label">Years in production</span><span class="value">5+</span></div>
+          <div class="metric-row"><span class="label">Uptime SLA held</span><span class="value teal">99.9%</span></div>
+          <div class="metric-row"><span class="label">Core stack</span><span class="value">Java / Spring Boot</span></div>
+          <div class="metric-row"><span class="label">Companies</span><span class="value">SuperPe, Nagarro</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Skills</h2></div>
+      <p class="sec-sub" style="margin-top:-22px; margin-bottom:30px;">The stack Krishna reaches for daily, grouped the way a service registry would group them.</p>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <div class="sk-title">Languages</div>
+          <div class="chip-row"><span class="chip">Java</span><span class="chip">SQL</span></div>
+        </div>
+        <div class="skill-card">
+          <div class="sk-title">Frameworks &amp; architecture</div>
+          <div class="chip-row">
+            <span class="chip">Spring Boot</span><span class="chip">Spring Data JPA / Hibernate</span>
+            <span class="chip">Microservices</span><span class="chip">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="sk-title">Cloud &amp; DevOps</div>
+          <div class="chip-row">
+            <span class="chip">Azure</span><span class="chip">GCP</span><span class="chip">Docker</span>
+            <span class="chip">Kubernetes</span><span class="chip">PowerShell</span><span class="chip">App Gateway</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="sk-title">Platforms &amp; databases</div>
+          <div class="chip-row">
+            <span class="chip">Kafka</span><span class="chip">Redis</span><span class="chip">MS SQL Server</span>
+            <span class="chip">MySQL</span><span class="chip">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="sk-title">Monitoring &amp; observability</div>
+          <div class="chip-row">
+            <span class="chip">Elasticsearch</span><span class="chip">Logstash</span><span class="chip">Kibana</span><span class="chip">K9s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Experience</h2></div>
+      <p class="sec-sub" style="margin-top:-22px; margin-bottom:30px;">Read like an append-only log — oldest entry first, offsets increasing with time.</p>
+
+      <div class="log">
+        <div class="log-entry">
+          <div class="log-rail"><span class="offset">000</span><span class="rail-line"></span></div>
+          <div class="log-body">
+            <div class="log-top">
+              <div><span class="log-role">Engineer</span> <span class="log-co">· Nagarro Software</span></div>
+              <div class="log-dates">Jan 2021 – Jun 2023</div>
+            </div>
+            <ul>
+              <li>Co-developed an environment monitoring tool dashboard, engineering the backend logic behind real-time alerts and performance tracking across dev, test, and pre-prod environments.</li>
+              <li>Integrated critical system backend components, enabling seamless aggregation of application logs to reduce incident resolution time.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="log-entry">
+          <div class="log-rail"><span class="offset">001</span><span class="rail-line"></span></div>
+          <div class="log-body">
+            <div class="log-top">
+              <div><span class="log-role">Senior Engineer</span> <span class="log-co">· Nagarro Software</span></div>
+              <div class="log-dates">Jul 2023 – Jun 2026</div>
+            </div>
+            <ul>
+              <li>Automated distributed environment provisioning and CI/CD pipelines with Infrastructure as Code, eliminating configuration drift and cutting rollout time by 80%.</li>
+              <li>Engineered high-availability traffic routing and API gateway layers on Azure Application Gateway v2.0 — path-based routing, SSL termination, and rate-limiting for multi-region traffic.</li>
+              <li>Built automated database management workflows with PowerShell and MS SQL Server, reducing data-handling overhead.</li>
+              <li>Led production root-cause analysis and performance profiling across core microservices, diagnosing memory leaks, locking issues, and thread-pool bottlenecks to hold a 99.9% uptime SLA.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="log-entry">
+          <div class="log-rail"><span class="offset">002</span></div>
+          <div class="log-body">
+            <div class="log-top">
+              <div><span class="log-role">SDE 2</span> <span class="log-co">· SuperPe Marketplace</span></div>
+              <div class="log-dates">Jul 2026 – Present</div>
+            </div>
+            <ul>
+              <li>Architected an automated card soft-blocking service with Spring Boot, PostgreSQL, and Redis (2-hour TTL), cutting failed transaction rates by 10% through real-time risk mitigation.</li>
+              <li>Built a multi-gateway reconciliation service on Spring Boot and GCP, processing API streams and settlement statements to slash finance-team manual audit overhead by 90%.</li>
+              <li>Shipped a dynamic invoice generation service with Spring Boot, Thymeleaf, and GCP Cloud Storage, delivering downloadable billing statements at sub-second latencies.</li>
+              <li>Designed an automated user re-engagement pipeline using BBPS APIs and Firebase Cloud Messaging, driving a 30% increase in monthly bill payment volumes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Projects</h2></div>
+      <div class="project-card">
+        <div class="project-top">
+          <h3>E-commerce microservices platform</h3>
+          <span class="badge">personal project</span>
+        </div>
+        <ul>
+          <li>Designed a scalable e-commerce backend built from five specialised microservices — user, product, order, payment, and email — to handle high-concurrency shopping traffic.</li>
+          <li>Used Apache Kafka to decouple background processing for email and notifications, achieving asynchronous task execution with 100% message delivery reliability.</li>
+          <li>Integrated Eureka service discovery and load balancing to automate dynamic service registration, strengthening fault tolerance and resilience.</li>
+          <li>Secured transactions end-to-end through Stripe and Razorpay payment gateway integrations.</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Kafka</span>
+          <span class="chip">Redis</span><span class="chip">Eureka</span><span class="chip">Docker</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Education</h2></div>
+      <div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-name">Netaji Subhas Institute of Technology</div>
+            <div class="edu-sub">Bachelor of Engineering, Electronics &amp; Communication Engineering</div>
+          </div>
+          <div class="edu-score">7.35 GPA · 2016 – 2020</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-name">Central Board of Secondary Education</div>
+            <div class="edu-sub">Class XII</div>
+          </div>
+          <div class="edu-score">86.8% · 2016</div>
+        </div>
+        <div class="edu-row">
+          <div>
+            <div class="edu-name">Central Board of Secondary Education</div>
+            <div class="edu-sub">Class X</div>
+          </div>
+          <div class="edu-score">9.4 CGPA · 2014</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Contact</h2></div>
+    <p class="sec-sub" style="margin-top:-22px;">Reach out directly — every endpoint below responds.</p>
+
+    <div class="endpoints">
+      <a class="endpoint" href="mailto:krishnaforcloud@outlook.com">
+        <span class="verb">GET /email</span>
+        <span class="path">krishnaforcloud@outlook.com</span>
+      </a>
+      <a class="endpoint" href="tel:+917042101947">
+        <span class="verb">GET /phone</span>
+        <span class="path">+91 70421 01947</span>
+      </a>
+      <a class="endpoint" href="https://github.com/leokrishnasingh" target="_blank" rel="noopener">
+        <span class="verb">GET /github</span>
+        <span class="path">github.com/leokrishnasingh</span>
+      </a>
+      <a class="endpoint" href="https://www.linkedin.com/in/krishna-singh-683043256/" target="_blank" rel="noopener">
+        <span class="verb">GET /linkedin</span>
+        <span class="path">linkedin.com/in/krishna-singh</span>
+      </a>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Krishna Singh</span>
+      <span>built with java-brained precision</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var entries = document.querySelectorAll('.log-body');
+  if(reduce){
+    entries.forEach(function(el){ el.classList.add('in'); });
+  } else if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(items){
+      items.forEach(function(item){
+        if(item.isIntersecting){
+          item.target.classList.add('in');
+          io.unobserve(item.target);
+        }
+      });
+    }, {threshold:0.2});
+    entries.forEach(function(el){ io.observe(el); });
+  } else {
+    entries.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
